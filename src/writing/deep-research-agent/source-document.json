@@ -1081,7 +1081,7 @@
       "tag": "p",
       "props": {},
       "children": [
-        "The shape of research itself is changing. Our retriever is suited for when an idea is synthesized from scratch, but autonomous research agents given well-defined problems now run hundreds of experiments on them, and we are excited about retrievers trained for that setting. Somewhere in the literature is the paper that an agent needs to make its next breakthrough, and it’s the retriever’s job to put it in front of the agent before the next experiment."
+        "However, the shape of research itself is changing. Our retriever is suited for when an idea is synthesized from scratch, but autonomous research agents given well-defined problems now run hundreds of experiments on them, and we are excited about retrievers trained for that setting. Somewhere in the literature is the paper that an agent needs to make its next breakthrough, and it’s the retriever’s job to put it in front of the agent before the next experiment."
       ]
     },
     {
