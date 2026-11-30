@@ -8,3 +8,10 @@
 .research-agent-page .article-contents .contents-subsections { list-style: none; padding-left: 14px; margin: 4px 0 0; }
 .research-agent-page .article-contents .contents-subsections li { margin-block: 4px; padding-left: 0; font-size: 14px; }
 .research-agent-page .article-body > h3 { scroll-margin-top: 28px; }
+.research-agent-page .article-cite { white-space: nowrap; color: var(--muted); }
+.research-agent-page .article-cite a { color: var(--accent); text-decoration: none; font-variant-numeric: tabular-nums; }
+.research-agent-page .article-cite a:hover, .research-agent-page .article-cite a:focus-visible { text-decoration: underline; text-underline-offset: 3px; }
+.research-agent-page .reference-list { max-width: 720px; margin: 0 auto 30px; padding-left: 40px; font-size: 14px; line-height: 1.65; }
+.research-agent-page .reference-list li { margin-block: 10px; padding-left: 6px; scroll-margin-top: 28px; overflow-wrap: anywhere; }
+.research-agent-page .reference-list li::marker { content: '[' counter(list-item) ']  '; color: var(--muted); font-variant-numeric: tabular-nums; }
+.research-agent-page .reference-list li:target { background: var(--trace-surface); outline: 6px solid var(--trace-surface); border-radius: 2px; }

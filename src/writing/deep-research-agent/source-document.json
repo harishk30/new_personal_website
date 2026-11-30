@@ -14,10 +14,6 @@
   },
   "sections": [
     {
-      "id": "task-curation",
-      "title": "Task Curation"
-    },
-    {
       "id": "harness-design",
       "title": "Harness Design"
     },
@@ -62,6 +58,10 @@
           "title": "C. Systems for Long-Context Agents"
         }
       ]
+    },
+    {
+      "id": "references",
+      "title": "References"
     }
   ],
   "children": [
@@ -69,85 +69,154 @@
       "tag": "p",
       "props": {},
       "children": [
-        "In 1827, botanist Robert Brown observed microscopic pollen particles jittering erratically in water. He initially thought these particles were alive. Nearly 80 years later, Albert Einstein explained this phenomenon through the lens of statistics. In 2015, machine learning researchers drew inspiration from statistical mechanics to devise a training paradigm that learned to reverse the process of adding noise to data. This l",
-        "ine of research inspired diffusion models, which revolutionized the field of image generation."
+        "In 1827, botanist Robert Brown observed microscopic pollen particles jittering erratically in water, almost like they were alive. Nearly 80 years later, Albert Einstein offered a statistical explanation of this phenomenon. In 2015, machine learning researchers ",
+        "drew inspiration from statistical mechanics ",
+        {
+          "tag": "span",
+          "props": {
+            "className": "article-cite"
+          },
+          "children": [
+            "[",
+            {
+              "tag": "a",
+              "props": {
+                "href": "#ref-1",
+                "aria-label": "Reference 1"
+              },
+              "children": [
+                "1"
+              ]
+            },
+            "]"
+          ]
+        },
+        " to learn how to reverse the process of adding noise to data, laying the groundwork for diffusion models that would revolutionize image generation."
       ]
     },
     {
       "tag": "p",
       "props": {},
       "children": [
-        "All research is iterative. The ideas that inspire any unique and impactful piece of research are scattered across papers spanning decades and disciplines. With the ability of LLMs to sift through hundreds of data sources in one query, it’s now possible to dramatically accelerate scientific synthesis."
-      ]
-    },
-    {
-      "tag": "p",
-      "props": {},
-      "children": [
-        "With this in mind, we want to equip models with something similar to an actual researcher’s intuition. This includes the ability to recognize ideas that matter, find missing knowledge, and connect unrelated work."
-      ]
-    },
-    {
-      "tag": "p",
-      "props": {},
-      "children": [
-        "Making the right connections requires more than searching for vaguely relevant papers. We can frame literature retrieval as a decision-making process: an agent must identify what it doesn’t know, break it down, revise its interpretations, and decide which ideas get carried over. We make this problem measurable. ",
+        "Before diffusion, a search for better image generation models produced GANs and autoencoders, and nothing in the field pointed towards thermodynamics. The researchers who made the connection already had a sense of which ideas belonged in the problem, including those that looked nothing like it. We call this sense ",
         {
           "tag": "strong",
           "props": {},
           "children": [
-            "Given a high-level research direction, can a model recover papers cited by historical research"
+            "research intuition"
           ]
         },
-        "?"
+        "."
       ]
-    },
-    {
-      "tag": "img",
-      "props": {
-        "src": "/writing/deep-research-agent/recall-vs-cost.png",
-        "alt": "Scatter plot of recall against estimated model cost per question on a log scale. Qwen3 4B RL reaches 8.4% at about $0.002; Qwen3.6 35B-A3B RL reaches 14.6% at about $0.005; 4B plus GPT 5.6 selection reaches 16.1% at about $0.18; 35B-A3B plus GPT 5.6 selection reaches 19.7% at about $0.31. GPT 5.6 Sol xhigh reaches 15.1% at about $1. A dashed line marks the observed frontier.",
-        "width": 1776,
-        "height": 1073
-      },
-      "children": []
     },
     {
       "tag": "p",
       "props": {},
       "children": [
-        "To study this, we train a specialized family of small models to approach the recall of a frontier research agent on historical machine learning papers at 0.16% of the cost. With inference-time scaling, ",
+        "An analysis of 17.9 million scientific papers ",
         {
-          "tag": "strong",
-          "props": {},
+          "tag": "span",
+          "props": {
+            "className": "article-cite"
+          },
           "children": [
-            "we exceed the frontier at less than a third of the cost"
+            "[",
+            {
+              "tag": "a",
+              "props": {
+                "href": "#ref-2",
+                "aria-label": "Reference 2"
+              },
+              "children": [
+                "2"
+              ]
+            },
+            "]"
           ]
         },
-        "!"
+        " found that the highest-impact work was built on conventional combinations of prior work with a few unusual connections mixed in. Such papers were twice as likely to be highly cited. As ",
+        "Weitzman stated in 1998 ",
+        {
+          "tag": "span",
+          "props": {
+            "className": "article-cite"
+          },
+          "children": [
+            "[",
+            {
+              "tag": "a",
+              "props": {
+                "href": "#ref-3",
+                "aria-label": "Reference 3"
+              },
+              "children": [
+                "3"
+              ]
+            },
+            "]"
+          ]
+        },
+        ", the limits of scientific discovery lie “not so much in our ability to generate new ideas as in our ability to process an abundance of potentially new ideas into usable form.”"
       ]
     },
     {
       "tag": "p",
       "props": {},
       "children": [
-        "Getting there required experimentation with task construction, harness design, synthetic data, SFT, RL, systems optimization, inference-time scaling, and more (turns out it isn’t easy to train long-context models on an academic budget)!"
+        "We are currently in an era of over-abundance. ",
+        "ArXiv received 10,000 submissions in September 2016, 20,000 in September 2024, and 40,000 in September 2026 ",
+        {
+          "tag": "span",
+          "props": {
+            "className": "article-cite"
+          },
+          "children": [
+            "[",
+            {
+              "tag": "a",
+              "props": {
+                "href": "#ref-4",
+                "aria-label": "Reference 4"
+              },
+              "children": [
+                "4"
+              ]
+            },
+            "]"
+          ]
+        },
+        ". No single researcher can keep up with that. An LLM can read far more than a person, but can only reason over the handful of papers that its searches return. So, its research is only as good as the retriever!"
       ]
     },
     {
       "tag": "p",
       "props": {},
       "children": [
-        "In this blog post, we openly describe our recipe used to train a frontier deep research agent. We hope this makes the science and engineering of mid/post-training specialized models more accessible."
-      ]
-    },
-    {
-      "tag": "h2",
-      "props": {
-        "id": "task-curation"
-      },
-      "children": [
-        "Task Curation"
+        "In ",
+        "ScholarCatalyst ",
+        {
+          "tag": "span",
+          "props": {
+            "className": "article-cite"
+          },
+          "children": [
+            "[",
+            {
+              "tag": "a",
+              "props": {
+                "href": "#ref-5",
+                "aria-label": "Reference 5"
+              },
+              "children": [
+                "5"
+              ]
+            },
+            "]"
+          ]
+        },
+        ", ",
+        "Kim et al. argue",
+        " that this retrieval step is where research intuition is exercised. They measure intuition by asking the authors of 207 CS projects which papers could have helped their work. That is enough to test a model, but not enough to train one."
       ]
     },
     {
@@ -164,21 +233,28 @@
       "tag": "p",
       "props": {},
       "children": [
-        "We start with a corpus of ~20,000 papers from ICML, ICLR, NeurIPS, and COLM. Historical papers provide us with a rich source of prior scientific decisions, and allow us to curate tasks. Looking at a paper, we can ask: what would someone working on this problem need to discover?"
-      ]
-    },
-    {
-      "tag": "p",
-      "props": {},
-      "children": [
-        "For each paper, we extract the related works and citations, and parse parenthetical and in-text citations within the related work section. After parsing citations, we match them to their corresponding paper on ArXiv."
-      ]
-    },
-    {
-      "tag": "p",
-      "props": {},
-      "children": [
-        "We then use an LLM (Qwen 27B) to generate a research background, research question, and subquestions for each paper, each paired with a subset of relevant citations from the initial paper. Our evaluation tests if a model given the background and research question can recall the gold citations."
+        "We find a scalable proxy for intuition in papers themselves. Any scientific paper is a record of what problems an author worked on, and its related-work section records the prior ideas they were built on. We start with a corpus of ~20,000 papers from ICML, ICLR, NeurIPS, and COLM. For each one, we parse the citations in its related-work section, and match them to arXiv. We then use an LLM (Qwen3.5 27B ",
+        {
+          "tag": "span",
+          "props": {
+            "className": "article-cite"
+          },
+          "children": [
+            "[",
+            {
+              "tag": "a",
+              "props": {
+                "href": "#ref-6",
+                "aria-label": "Reference 6"
+              },
+              "children": [
+                "6"
+              ]
+            },
+            "]"
+          ]
+        },
+        ") to generate a research background, research question, and subquestions for each paper, each paired with a subset of relevant citations that address it. Each paper becomes a verifiable search problem with a known set of papers to find."
       ]
     },
     {
@@ -190,6 +266,110 @@
         "height": 616
       },
       "children": []
+    },
+    {
+      "tag": "p",
+      "props": {},
+      "children": [
+        "This makes research intuition measurable. We want to know: ",
+        {
+          "tag": "strong",
+          "props": {},
+          "children": [
+            "given a high-level research direction, can a model recover the papers the original authors cited"
+          ]
+        },
+        "? The model is allowed to search over arXiv (limited by the date of original publication) within a citation budget. We then score it by citation recall."
+      ]
+    },
+    {
+      "tag": "p",
+      "props": {},
+      "children": [
+        "Off the shelf, models are quite bad at this task. Qwen3.6 35B-A3B ",
+        {
+          "tag": "span",
+          "props": {
+            "className": "article-cite"
+          },
+          "children": [
+            "[",
+            {
+              "tag": "a",
+              "props": {
+                "href": "#ref-7",
+                "aria-label": "Reference 7"
+              },
+              "children": [
+                "7"
+              ]
+            },
+            "]"
+          ]
+        },
+        " recovers 2.3% of the cited papers. GPT 5.6 Sol at its highest reasoning effort finds about one in seven."
+      ]
+    },
+    {
+      "tag": "p",
+      "props": {},
+      "children": [
+        "So, we train a specialized family of small open models. After supervised fine-tuning on synthetic search trajectories and then RL, Qwen3.6 35B-A3B goes from 2.3% to 14.6% citation recall. That is level with GPT 5.6 Sol’s 15.1% at 1/200 of the cost! With inference-time scaling, ",
+        {
+          "tag": "strong",
+          "props": {},
+          "children": [
+            "we exceed the frontier at less than a third of the cost"
+          ]
+        },
+        "!"
+      ]
+    },
+    {
+      "tag": "img",
+      "props": {
+        "src": "/writing/deep-research-agent/recall-vs-cost.png",
+        "alt": "Scatter plot of recall against estimated model cost per question on a log scale. Qwen3 4B RL reaches 8.4% at about $0.002; Qwen3.6 35B-A3B RL reaches 14.6% at about $0.005; 4B plus GPT 5.6 selection reaches 16.1% at about $0.18; 35B-A3B plus GPT 5.6 selection reaches 19.7% at about $0.31. GPT 5.6 Sol xhigh reaches 15.1% at about $1. A dashed line marks the observed frontier.",
+        "width": 1776,
+        "height": 1073
+      },
+      "children": []
+    },
+    {
+      "tag": "p",
+      "props": {},
+      "children": [
+        "Getting there required experimentation with task construction, harness design, synthetic data, SFT, RL, systems optimization, inference-time scaling, and more (turns out it isn’t easy to train long-context models on an academic budget)!"
+      ]
+    },
+    {
+      "tag": "p",
+      "props": {},
+      "children": [
+        "In this blog post, we openly describe our recipe used to train a frontier deep research agent. Small post-trained agents have recently reached ",
+        "similar cost/accuracy trade-offs in forecasting ",
+        {
+          "tag": "span",
+          "props": {
+            "className": "article-cite"
+          },
+          "children": [
+            "[",
+            {
+              "tag": "a",
+              "props": {
+                "href": "#ref-8",
+                "aria-label": "Reference 8"
+              },
+              "children": [
+                "8"
+              ]
+            },
+            "]"
+          ]
+        },
+        ", and we hope this makes the science and engineering of post-training specialized models more accessible."
+      ]
     },
     {
       "tag": "h2",
@@ -214,7 +394,8 @@
       "tag": "p",
       "props": {},
       "children": [
-        "To construct tasks, we decompose each paper into a primary research question and subquestions. Similarly, in our deep research harness, we enforce that agents must decompose broad research questions into targeted subquestions. For each of these subquestions, agents are allowed to reason, search, read abstracts, and refine their later queries. At the end of their trajectories, agents combine their discoveries into one final citation set."
+        "Making the right connections requires more than searching for vaguely relevant papers. Literature retrieval can be framed as a decision-making process: an agent must identify what it doesn’t know, break it down, revise its interpretations, and decide which ideas get carried over. Our harness is built around this process. W",
+        "e enforce that agents must decompose broad research questions into targeted subquestions. For each of these subquestions, agents are allowed to reason, search, read abstracts, and refine their later queries. At the end of their trajectories, agents combine their discoveries into one final citation set."
       ]
     },
     {
@@ -222,6 +403,51 @@
       "props": {},
       "children": [
         "We enforced this for two main reasons. For one, we didn’t want models to search without direction – when doing research, it’s natural to break apart your initial task, and we wanted to offer the same opportunity within the harness. Additionally, requiring the model to ask sub-questions allows for a degree of transparency into decisions behind searches that wouldn’t be present otherwise."
+      ]
+    },
+    {
+      "tag": "p",
+      "props": {},
+      "children": [
+        "Before doing any training, we ran existing models through the harness."
+      ]
+    },
+    {
+      "tag": "img",
+      "props": {
+        "src": "/writing/deep-research-agent/baseline-recall.png",
+        "alt": "Horizontal bar chart of citation recall before any training, for off-the-shelf models with no fine-tuning: Qwen3 4B 2.0%, Qwen3.6 35B-A3B 2.3%, and GPT 5.6 Sol xhigh 15.1%.",
+        "width": 1776,
+        "height": 615
+      },
+      "children": []
+    },
+    {
+      "tag": "p",
+      "props": {},
+      "children": [
+        "We find that small models are extremely poor at this task. We develop our training recipe with Qwen3 4B ",
+        {
+          "tag": "span",
+          "props": {
+            "className": "article-cite"
+          },
+          "children": [
+            "[",
+            {
+              "tag": "a",
+              "props": {
+                "href": "#ref-9",
+                "aria-label": "Reference 9"
+              },
+              "children": [
+                "9"
+              ]
+            },
+            "]"
+          ]
+        },
+        " as it is cheap to iterate with. At a 2% recall, most rollouts earn no reward, so we use SFT to give RL a starting point where good searches are more common."
       ]
     },
     {
@@ -247,7 +473,7 @@
       "tag": "p",
       "props": {},
       "children": [
-        "Before RL, we generate example trajectories for the model to learn from (SFT initialization). But, this is hard when the max recall of even frontier models is ~15% on the retrieval benchmark! This rules out distillation. Instead, we create a scalable pipeline to generate high-quality synthetic responses given an initial research question. This uses an LLM (Qwen 27B) with access to privileged information, including reference citations, questions, and subquestions."
+        "Before RL, we generate example trajectories for the model to learn from (SFT initialization). But, this is hard when the max recall of even frontier models is ~15% on the retrieval benchmark! This rules out distillation. Instead, we create a scalable pipeline to generate high-quality synthetic responses given an initial research question. This uses an LLM (Qwen3.5 27B) with access to privileged information, including reference citations, questions, and subquestions."
       ]
     },
     {
@@ -427,7 +653,28 @@
       "tag": "p",
       "props": {},
       "children": [
-        "Our initial recipe uses GRPO with 40 prompts and a group size of 30 sampled trajectories per prompt. We choose n = 30 by looking at the best@n recall and finding the point where it saturates. These are the gains we hope to exploit via RL training!"
+        "Our initial recipe uses GRPO ",
+        {
+          "tag": "span",
+          "props": {
+            "className": "article-cite"
+          },
+          "children": [
+            "[",
+            {
+              "tag": "a",
+              "props": {
+                "href": "#ref-10",
+                "aria-label": "Reference 10"
+              },
+              "children": [
+                "10"
+              ]
+            },
+            "]"
+          ]
+        },
+        " with 40 prompts and a group size of 30 sampled trajectories per prompt. We choose n = 30 by looking at the best@n recall and finding the point where it saturates. These are the gains we hope to exploit via RL training!"
       ]
     },
     {
@@ -459,7 +706,28 @@
       "tag": "p",
       "props": {},
       "children": [
-        "We also ablate the CISPO objective, which is:"
+        "We also ablate the CISPO objective ",
+        {
+          "tag": "span",
+          "props": {
+            "className": "article-cite"
+          },
+          "children": [
+            "[",
+            {
+              "tag": "a",
+              "props": {
+                "href": "#ref-11",
+                "aria-label": "Reference 11"
+              },
+              "children": [
+                "11"
+              ]
+            },
+            "]"
+          ]
+        },
+        ", which is:"
       ]
     },
     {
@@ -595,7 +863,7 @@
       "tag": "p",
       "props": {},
       "children": [
-        "With Thinking Machine’s ",
+        "With Thinking Machines’ ",
         {
           "tag": "a",
           "props": {
@@ -622,7 +890,7 @@
       "tag": "p",
       "props": {},
       "children": [
-        "This is extremely promising! The recipe we created with the 4B model transfers over to larger model sizes, and almost doubles the SFT recall after RL. Qwen 35B almost matches the GPT 5.6 baseline on the task at ~1/200 of the cost!"
+        "This is extremely promising! The recipe we created with the 4B model transfers over to larger model sizes, and almost doubles the SFT recall after RL. Qwen3.6 35B-A3B almost matches the GPT 5.6 baseline on the task at ~1/200 of the cost!"
       ]
     },
     {
@@ -639,13 +907,38 @@
       "props": {},
       "children": [
         "Scaling up agents ",
+        "in parallel",
+        " ",
+        "at inference time ",
         {
-          "tag": "a",
+          "tag": "span",
           "props": {
-            "href": "https://openai.com/index/gpt-5-6/"
+            "className": "article-cite"
           },
           "children": [
-            "in parallel at inference time"
+            "[",
+            {
+              "tag": "a",
+              "props": {
+                "href": "#ref-12",
+                "aria-label": "Reference 12"
+              },
+              "children": [
+                "12"
+              ]
+            },
+            ", ",
+            {
+              "tag": "a",
+              "props": {
+                "href": "#ref-13",
+                "aria-label": "Reference 13"
+              },
+              "children": [
+                "13"
+              ]
+            },
+            "]"
           ]
         },
         " can produce diverse solutions that improve upon the performance of an individual model. A single trajectory produced by our model is one way to explore the literature, while sampling multiple trajectories can provide different perspectives."
@@ -781,7 +1074,14 @@
       "tag": "p",
       "props": {},
       "children": [
-        "While there still remains substantial room for improvement, we hope by sharing our results openly, we make training specialized models more accessible. Finding the right papers is only one important part of research, and we think there’s tons of room to train scientific models! We hope more work extends on these ideas, fine-tuning cheap, smart, and accurate models to accelerate scientific progress."
+        "While there still remains substantial room for improvement, we hope by sharing our results openly, we make training specialized models more accessible. Finding the right papers is only one important part of research, and we think there’s tons of room to train scientific models."
+      ]
+    },
+    {
+      "tag": "p",
+      "props": {},
+      "children": [
+        "The shape of research itself is changing. Our retriever is suited for when an idea is synthesized from scratch, but autonomous research agents given well-defined problems now run hundreds of experiments on them, and we are excited about retrievers trained for that setting. Somewhere in the literature is the paper that an agent needs to make its next breakthrough, and it’s the retriever’s job to put it in front of the agent before the next experiment."
       ]
     },
     {
@@ -813,7 +1113,49 @@
       "tag": "p",
       "props": {},
       "children": [
-        "We previously used Qwen-27B to generate synthetic data. Here, we try adding additional models to the mix to introduce diversity. We ablate Qwen, Gemma, Muse Glimmer, and a mix of the three (QGM)."
+        "We previously used Qwen3.5 27B to generate synthetic data. Here, we try adding additional models to the mix to introduce diversity. We ablate Qwen3.5 27B, Gemma 4 31B ",
+        {
+          "tag": "span",
+          "props": {
+            "className": "article-cite"
+          },
+          "children": [
+            "[",
+            {
+              "tag": "a",
+              "props": {
+                "href": "#ref-14",
+                "aria-label": "Reference 14"
+              },
+              "children": [
+                "14"
+              ]
+            },
+            "]"
+          ]
+        },
+        ", Muse Glimmer 30B ",
+        {
+          "tag": "span",
+          "props": {
+            "className": "article-cite"
+          },
+          "children": [
+            "[",
+            {
+              "tag": "a",
+              "props": {
+                "href": "#ref-15",
+                "aria-label": "Reference 15"
+              },
+              "children": [
+                "15"
+              ]
+            },
+            "]"
+          ]
+        },
+        ", and a mix of the three (QGM)."
       ]
     },
     {
@@ -846,14 +1188,68 @@
       "tag": "p",
       "props": {},
       "children": [
-        "We ran a few training experiments with Qwen 3.5 9B that weren’t included in the initial blogpost. Qwen 3.5’s architecture mixes Gated Delta Net (GDN) layers with standard attention, which makes train-inference mismatch more pronounced. It has been shown that using a FP32 LM head can ",
+        "We ran a few training experiments with Qwen3.5 9B ",
         {
-          "tag": "a",
+          "tag": "span",
           "props": {
-            "href": "https://arxiv.org/html/2606.23321v1"
+            "className": "article-cite"
           },
           "children": [
-            "reduce this mismatch"
+            "[",
+            {
+              "tag": "a",
+              "props": {
+                "href": "#ref-6",
+                "aria-label": "Reference 6"
+              },
+              "children": [
+                "6"
+              ]
+            },
+            "]"
+          ]
+        },
+        " that weren’t included in the initial blogpost. Qwen3.5’s architecture mixes Gated Delta Net (GDN) ",
+        {
+          "tag": "span",
+          "props": {
+            "className": "article-cite"
+          },
+          "children": [
+            "[",
+            {
+              "tag": "a",
+              "props": {
+                "href": "#ref-16",
+                "aria-label": "Reference 16"
+              },
+              "children": [
+                "16"
+              ]
+            },
+            "]"
+          ]
+        },
+        " layers with standard attention, which makes train-inference mismatch more pronounced. It has been shown that using a FP32 LM head can ",
+        "reduce this mismatch ",
+        {
+          "tag": "span",
+          "props": {
+            "className": "article-cite"
+          },
+          "children": [
+            "[",
+            {
+              "tag": "a",
+              "props": {
+                "href": "#ref-17",
+                "aria-label": "Reference 17"
+              },
+              "children": [
+                "17"
+              ]
+            },
+            "]"
           ]
         },
         "."
@@ -931,7 +1327,28 @@
       "tag": "p",
       "props": {},
       "children": [
-        "Additionally, a lot of systems issues were introduced by the GDN layers of Qwen 3.5. One of these was that Ulysses sequence parallelism does not preserve recurrent state. Thus, with SP enabled, we didn’t compute the same function as the unsharded model! This was silently killing our RL training jobs until we found the error with the SP implementation."
+        "Additionally, a lot of systems issues were introduced by the GDN layers of Qwen3.5. One of these was that Ulysses sequence parallelism ",
+        {
+          "tag": "span",
+          "props": {
+            "className": "article-cite"
+          },
+          "children": [
+            "[",
+            {
+              "tag": "a",
+              "props": {
+                "href": "#ref-18",
+                "aria-label": "Reference 18"
+              },
+              "children": [
+                "18"
+              ]
+            },
+            "]"
+          ]
+        },
+        " does not preserve recurrent state. Thus, with SP enabled, we didn’t compute the same function as the unsharded model! This was silently killing our RL training jobs until we found the error with the SP implementation."
       ]
     },
     {
@@ -948,7 +1365,81 @@
       "tag": "p",
       "props": {},
       "children": [
-        "We also found that it’s important to be mindful of the kernels you’re using for your workloads! There’s FlashAttention for full-attention layers; FlashQLA for GDN; and Liger/Quack for other kernels. We find that there’s no winner between Liger and Quack for our workloads."
+        "We also found that it’s important to be mindful of the kernels you’re using for your workloads! There’s FlashAttention ",
+        {
+          "tag": "span",
+          "props": {
+            "className": "article-cite"
+          },
+          "children": [
+            "[",
+            {
+              "tag": "a",
+              "props": {
+                "href": "#ref-19",
+                "aria-label": "Reference 19"
+              },
+              "children": [
+                "19"
+              ]
+            },
+            "]"
+          ]
+        },
+        " for full-attention layers; FlashQLA ",
+        {
+          "tag": "span",
+          "props": {
+            "className": "article-cite"
+          },
+          "children": [
+            "[",
+            {
+              "tag": "a",
+              "props": {
+                "href": "#ref-20",
+                "aria-label": "Reference 20"
+              },
+              "children": [
+                "20"
+              ]
+            },
+            "]"
+          ]
+        },
+        " for GDN; and Liger/Quack ",
+        {
+          "tag": "span",
+          "props": {
+            "className": "article-cite"
+          },
+          "children": [
+            "[",
+            {
+              "tag": "a",
+              "props": {
+                "href": "#ref-21",
+                "aria-label": "Reference 21"
+              },
+              "children": [
+                "21"
+              ]
+            },
+            ", ",
+            {
+              "tag": "a",
+              "props": {
+                "href": "#ref-22",
+                "aria-label": "Reference 22"
+              },
+              "children": [
+                "22"
+              ]
+            },
+            "]"
+          ]
+        },
+        " for other kernels. We find that there’s no winner between Liger and Quack for our workloads."
       ]
     },
     {
@@ -960,6 +1451,441 @@
         "height": 730
       },
       "children": []
+    },
+    {
+      "tag": "h2",
+      "props": {
+        "id": "references"
+      },
+      "children": [
+        "References"
+      ]
+    },
+    {
+      "tag": "ol",
+      "props": {
+        "className": "reference-list"
+      },
+      "children": [
+        {
+          "tag": "li",
+          "props": {
+            "id": "ref-1",
+            "value": 1
+          },
+          "children": [
+            "Sohl-Dickstein, Weiss, Maheswaranathan, Ganguli. Deep Unsupervised Learning using Nonequilibrium Thermodynamics. 2015. ",
+            {
+              "tag": "a",
+              "props": {
+                "href": "https://arxiv.org/abs/1503.03585"
+              },
+              "children": [
+                "https://arxiv.org/abs/1503.03585"
+              ]
+            }
+          ]
+        },
+        {
+          "tag": "li",
+          "props": {
+            "id": "ref-2",
+            "value": 2
+          },
+          "children": [
+            "Uzzi, Mukherjee, Stringer, Jones. Atypical Combinations and Scientific Impact. Science, 2013. ",
+            {
+              "tag": "a",
+              "props": {
+                "href": "https://doi.org/10.1126/science.1240474"
+              },
+              "children": [
+                "https://doi.org/10.1126/science.1240474"
+              ]
+            }
+          ]
+        },
+        {
+          "tag": "li",
+          "props": {
+            "id": "ref-3",
+            "value": 3
+          },
+          "children": [
+            "Weitzman. Recombinant Growth. Quarterly Journal of Economics, 1998. ",
+            {
+              "tag": "a",
+              "props": {
+                "href": "https://doi.org/10.1162/003355398555595"
+              },
+              "children": [
+                "https://doi.org/10.1162/003355398555595"
+              ]
+            }
+          ]
+        },
+        {
+          "tag": "li",
+          "props": {
+            "id": "ref-4",
+            "value": 4
+          },
+          "children": [
+            "arXiv. Fair Moderation, Equitable Access, and AI: arXiv’s Updated Rate Limit Policy. 2026. ",
+            {
+              "tag": "a",
+              "props": {
+                "href": "https://blog.arxiv.org/2026/10/01/updated-rate-limit-policy/"
+              },
+              "children": [
+                "https://blog.arxiv.org/2026/10/01/updated-rate-limit-policy/"
+              ]
+            }
+          ]
+        },
+        {
+          "tag": "li",
+          "props": {
+            "id": "ref-5",
+            "value": 5
+          },
+          "children": [
+            "Kim, Lee, et al. ScholarCatalyst: A Benchmark for Retrieving Papers That Inspire New Research. 2026. ",
+            {
+              "tag": "a",
+              "props": {
+                "href": "https://arxiv.org/abs/2610.02202"
+              },
+              "children": [
+                "https://arxiv.org/abs/2610.02202"
+              ]
+            }
+          ]
+        },
+        {
+          "tag": "li",
+          "props": {
+            "id": "ref-6",
+            "value": 6
+          },
+          "children": [
+            "Qwen Team. Qwen3.5: Towards Native Multimodal Agents. 2026. ",
+            {
+              "tag": "a",
+              "props": {
+                "href": "https://qwen.ai/blog?id=qwen3.5"
+              },
+              "children": [
+                "https://qwen.ai/blog?id=qwen3.5"
+              ]
+            }
+          ]
+        },
+        {
+          "tag": "li",
+          "props": {
+            "id": "ref-7",
+            "value": 7
+          },
+          "children": [
+            "Qwen Team. Qwen3.6-35B-A3B: Agentic Coding Power, Now Open to All. 2026. ",
+            {
+              "tag": "a",
+              "props": {
+                "href": "https://huggingface.co/Qwen/Qwen3.6-35B-A3B"
+              },
+              "children": [
+                "https://huggingface.co/Qwen/Qwen3.6-35B-A3B"
+              ]
+            }
+          ]
+        },
+        {
+          "tag": "li",
+          "props": {
+            "id": "ref-8",
+            "value": 8
+          },
+          "children": [
+            "Mantic and Thinking Machines. Training a Scalable Forecasting Agent. 2026. ",
+            {
+              "tag": "a",
+              "props": {
+                "href": "https://thinkingmachines.ai/news/training-a-scalable-forecasting-agent/"
+              },
+              "children": [
+                "https://thinkingmachines.ai/news/training-a-scalable-forecasting-agent/"
+              ]
+            }
+          ]
+        },
+        {
+          "tag": "li",
+          "props": {
+            "id": "ref-9",
+            "value": 9
+          },
+          "children": [
+            "Yang et al. Qwen3 Technical Report. 2025. ",
+            {
+              "tag": "a",
+              "props": {
+                "href": "https://arxiv.org/abs/2505.09388"
+              },
+              "children": [
+                "https://arxiv.org/abs/2505.09388"
+              ]
+            }
+          ]
+        },
+        {
+          "tag": "li",
+          "props": {
+            "id": "ref-10",
+            "value": 10
+          },
+          "children": [
+            "Shao et al. DeepSeekMath: Pushing the Limits of Mathematical Reasoning in Open Language Models. 2024. ",
+            {
+              "tag": "a",
+              "props": {
+                "href": "https://arxiv.org/abs/2402.03300"
+              },
+              "children": [
+                "https://arxiv.org/abs/2402.03300"
+              ]
+            }
+          ]
+        },
+        {
+          "tag": "li",
+          "props": {
+            "id": "ref-11",
+            "value": 11
+          },
+          "children": [
+            "MiniMax. MiniMax-M1: Scaling Test-Time Compute Efficiently with Lightning Attention. 2025. ",
+            {
+              "tag": "a",
+              "props": {
+                "href": "https://arxiv.org/abs/2506.13585"
+              },
+              "children": [
+                "https://arxiv.org/abs/2506.13585"
+              ]
+            }
+          ]
+        },
+        {
+          "tag": "li",
+          "props": {
+            "id": "ref-12",
+            "value": 12
+          },
+          "children": [
+            "Gan, Isola. Neural Thickets: Diverse Task Experts Are Dense Around Pretrained Weights. 2026. ",
+            {
+              "tag": "a",
+              "props": {
+                "href": "https://arxiv.org/abs/2603.12228"
+              },
+              "children": [
+                "https://arxiv.org/abs/2603.12228"
+              ]
+            }
+          ]
+        },
+        {
+          "tag": "li",
+          "props": {
+            "id": "ref-13",
+            "value": 13
+          },
+          "children": [
+            "Yuksekgonul et al. Learning to Discover at Test Time. 2026. ",
+            {
+              "tag": "a",
+              "props": {
+                "href": "https://arxiv.org/abs/2601.16175"
+              },
+              "children": [
+                "https://arxiv.org/abs/2601.16175"
+              ]
+            }
+          ]
+        },
+        {
+          "tag": "li",
+          "props": {
+            "id": "ref-14",
+            "value": 14
+          },
+          "children": [
+            "Google. Gemma 4 31B. Model card, 2026. ",
+            {
+              "tag": "a",
+              "props": {
+                "href": "https://huggingface.co/google/gemma-4-31B"
+              },
+              "children": [
+                "https://huggingface.co/google/gemma-4-31B"
+              ]
+            }
+          ]
+        },
+        {
+          "tag": "li",
+          "props": {
+            "id": "ref-15",
+            "value": 15
+          },
+          "children": [
+            "Meta. Muse Glimmer 30B. Model card, 2026. ",
+            {
+              "tag": "a",
+              "props": {
+                "href": "https://huggingface.co/meta-models/Muse-Glimmer-30B"
+              },
+              "children": [
+                "https://huggingface.co/meta-models/Muse-Glimmer-30B"
+              ]
+            }
+          ]
+        },
+        {
+          "tag": "li",
+          "props": {
+            "id": "ref-16",
+            "value": 16
+          },
+          "children": [
+            "Yang, Kautz, Hatamizadeh. Gated Delta Networks: Improving Mamba2 with Delta Rule. 2024. ",
+            {
+              "tag": "a",
+              "props": {
+                "href": "https://arxiv.org/abs/2412.06464"
+              },
+              "children": [
+                "https://arxiv.org/abs/2412.06464"
+              ]
+            }
+          ]
+        },
+        {
+          "tag": "li",
+          "props": {
+            "id": "ref-17",
+            "value": 17
+          },
+          "children": [
+            "Ivison et al. Tmax: A simple recipe for terminal agents. 2026. ",
+            {
+              "tag": "a",
+              "props": {
+                "href": "https://arxiv.org/abs/2606.23321"
+              },
+              "children": [
+                "https://arxiv.org/abs/2606.23321"
+              ]
+            }
+          ]
+        },
+        {
+          "tag": "li",
+          "props": {
+            "id": "ref-18",
+            "value": 18
+          },
+          "children": [
+            "Jacobs et al. DeepSpeed Ulysses: System Optimizations for Enabling Training of Extreme Long Sequence Transformer Models. 2023. ",
+            {
+              "tag": "a",
+              "props": {
+                "href": "https://arxiv.org/abs/2309.14509"
+              },
+              "children": [
+                "https://arxiv.org/abs/2309.14509"
+              ]
+            }
+          ]
+        },
+        {
+          "tag": "li",
+          "props": {
+            "id": "ref-19",
+            "value": 19
+          },
+          "children": [
+            "Dao, Fu, Ermon, Rudra, Ré. FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness. 2022. ",
+            {
+              "tag": "a",
+              "props": {
+                "href": "https://arxiv.org/abs/2205.14135"
+              },
+              "children": [
+                "https://arxiv.org/abs/2205.14135"
+              ]
+            }
+          ]
+        },
+        {
+          "tag": "li",
+          "props": {
+            "id": "ref-20",
+            "value": 20
+          },
+          "children": [
+            "Lin et al. FlashQLA: Efficient Context Parallelism for Gated DeltaNet. 2026. ",
+            {
+              "tag": "a",
+              "props": {
+                "href": "https://arxiv.org/abs/2611.32039"
+              },
+              "children": [
+                "https://arxiv.org/abs/2611.32039"
+              ]
+            }
+          ]
+        },
+        {
+          "tag": "li",
+          "props": {
+            "id": "ref-21",
+            "value": 21
+          },
+          "children": [
+            "Hsu et al. Liger Kernel: Efficient Triton Kernels for LLM Training. 2024. ",
+            {
+              "tag": "a",
+              "props": {
+                "href": "https://arxiv.org/abs/2410.10989"
+              },
+              "children": [
+                "https://arxiv.org/abs/2410.10989"
+              ]
+            }
+          ]
+        },
+        {
+          "tag": "li",
+          "props": {
+            "id": "ref-22",
+            "value": 22
+          },
+          "children": [
+            "Dao-AILab. quack: A Quirky Assortment of CuTe Kernels. ",
+            {
+              "tag": "a",
+              "props": {
+                "href": "https://github.com/Dao-AILab/quack"
+              },
+              "children": [
+                "https://github.com/Dao-AILab/quack"
+              ]
+            }
+          ]
+        }
+      ]
     }
   ]
 }
