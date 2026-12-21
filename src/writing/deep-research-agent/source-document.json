@@ -328,7 +328,7 @@
       "tag": "img",
       "props": {
         "src": "/writing/deep-research-agent/recall-vs-cost.png",
-        "alt": "Scatter plot of recall against estimated model cost per question on a log scale. Qwen3 4B RL reaches 8.4% at about $0.002; Qwen3.6 35B-A3B RL reaches 14.6% at about $0.005; 4B plus GPT 5.6 selection reaches 16.1% at about $0.18; 35B-A3B plus GPT 5.6 selection reaches 19.7% at about $0.31. GPT 5.6 Sol xhigh reaches 15.1% at about $1. A dashed line marks the observed frontier.",
+        "alt": "Citation recall versus estimated model cost per question on a log scale. Qwen3 4B RL achieves 8.4% at $0.0016 and Qwen3.6 35B-A3B RL achieves 14.6% at $0.0048. With Astra selection, 4B reaches 17.0% at $0.3054 and 35B-A3B reaches 21.8% at $0.4614. GPT-5.6 Sol xhigh reaches 15.1% at $1.04 and GPT-6.3 Astra xhigh reaches 18.4% at $3.63. A dashed line connects the four Qwen-based systems on the observed frontier.",
         "width": 1776,
         "height": 1020
       },
@@ -415,7 +415,7 @@
       "tag": "img",
       "props": {
         "src": "/writing/deep-research-agent/baseline-recall.png",
-        "alt": "Horizontal bar chart of citation recall before any training, for off-the-shelf models with no fine-tuning: Qwen3 4B 2.0%, Qwen3.6 35B-A3B 2.3%, and GPT 5.6 Sol xhigh 15.1%.",
+        "alt": "Horizontal bar chart of off-the-shelf citation recall: Qwen3 4B 2.0%, Qwen3.6 35B-A3B 2.3%, GPT-5.6 Sol xhigh 15.1%, and GPT-6.3 Astra xhigh 18.4%.",
         "width": 1776,
         "height": 563
       },
@@ -964,7 +964,7 @@
       "tag": "img",
       "props": {
         "src": "/writing/deep-research-agent/inference-time-scaling.png",
-        "alt": "Bar chart of recall on the 100-question evaluation. Qwen3 4B: 8.42% standalone at $0.0016 per question, 16.09% with 30 rollouts plus GPT selection at $0.1797, and a 19.59% union-recall upper bound. Qwen3.6 35B-A3B: 14.56% standalone at $0.0048, 19.69% with selection at $0.3100, and a 34.49% union recall. A dashed line marks GPT 5.6 Sol xhigh at 15.06%.",
+        "alt": "Recall on 100 questions. Qwen3 4B achieves 8.42% standalone at $0.0016 per question and 17.00% with 30 rollouts plus Astra selection at $0.3054. Its union recall is 19.59%. Qwen3.6 35B-A3B achieves 14.56% standalone at $0.0048 and 21.83% with 30 rollouts plus Astra selection at $0.4614. Its union recall is 34.49%. A dashed line marks GPT-6.3 Astra xhigh at 18.40%.",
         "width": 1776,
         "height": 760
       },
