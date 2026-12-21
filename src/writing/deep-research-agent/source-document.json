@@ -307,22 +307,21 @@
             "]"
           ]
         },
-        " recovers 2.3% of the cited papers. GPT 5.6 Sol at its highest reasoning effort finds about one in seven."
+        " recovers 2.3% of the cited papers. Even GPT-6.3 Astra at xhigh reasoning recovers fewer than one in five."
       ]
     },
     {
       "tag": "p",
       "props": {},
       "children": [
-        "So, we train a specialized family of small open models. After supervised fine-tuning on synthetic search trajectories and then RL, Qwen3.6 35B-A3B goes from 2.3% to 14.6% citation recall. That is level with GPT 5.6 Sol’s 15.1% at 1/200 of the cost! With inference-time scaling, ",
+        "So, we train a specialized family of small open models. After supervised fine-tuning on synthetic search trajectories and then RL, Qwen3.6 35B-A3B goes from 2.3% to 14.6% citation recall. With inference-time scaling, we reach 21.8% recall, ",
         {
           "tag": "strong",
           "props": {},
           "children": [
-            "we exceed the frontier at less than a third of the cost"
+            "outperforming GPT-6.3 Astra at approximately one-eighth of the estimated inference cost!"
           ]
-        },
-        "!"
+        }
       ]
     },
     {
@@ -473,7 +472,7 @@
       "tag": "p",
       "props": {},
       "children": [
-        "Before RL, we generate example trajectories for the model to learn from (SFT initialization). But, this is hard when the max recall of even frontier models is ~15% on the retrieval benchmark! This rules out distillation. Instead, we create a scalable pipeline to generate high-quality synthetic responses given an initial research question. This uses an LLM (Qwen3.5 27B) with access to privileged information, including reference citations, questions, and subquestions."
+        "Before RL, we generate example trajectories for the model to learn from (SFT initialization). But, this is hard when the max recall of even frontier models is ~20% on the retrieval benchmark! This rules out distillation. Instead, we create a scalable pipeline to generate high-quality synthetic responses given an initial research question. This uses an LLM (Qwen3.5 27B) with access to privileged information, including reference citations, questions, and subquestions."
       ]
     },
     {
@@ -890,7 +889,7 @@
       "tag": "p",
       "props": {},
       "children": [
-        "This is extremely promising! The recipe we created with the 4B model transfers over to larger model sizes, and almost doubles the SFT recall after RL. Qwen3.6 35B-A3B almost matches the GPT 5.6 baseline on the task at ~1/200 of the cost!"
+        "This is extremely promising! The recipe we created with the 4B model transfers over to larger model sizes, and almost doubles the SFT recall after RL. Qwen3.6 35B-A3B almost matches the GPT-5.6 Sol baseline at ~1/200 of the cost, and achieves nearly 80% of GPT-6.3 Astra’s recall at approximately 1/760 of the cost!"
       ]
     },
     {
@@ -958,7 +957,7 @@
       "tag": "p",
       "props": {},
       "children": [
-        "We create an inference-time harness that builds on this shape – we sample 30 trajectories from the trained policy, take the union of the selected papers, and have a selector model (GPT 5.6 Sol) choose a final citation set to return."
+        "We create an inference-time harness that builds on this shape – we sample 30 trajectories from the trained policy, take the union of the selected papers, and have a selector model (GPT-6.3 Astra xhigh) choose a final citation set to return."
       ]
     },
     {
@@ -975,7 +974,7 @@
       "tag": "p",
       "props": {},
       "children": [
-        "For 4B, recall improves from 8.42% to 16.09% after inference-time scaling. For 35B-A3B, recall improves from 14.56% to 19.69%."
+        "For 4B, recall improves from 8.42% to 17.00% after inference-time scaling. For 35B-A3B, recall improves from 14.56% to 21.83%."
       ]
     },
     {
@@ -1065,7 +1064,7 @@
                 "Specialized models can make frontier models more effective! "
               ]
             },
-            "Inference-time scaling of our retriever beats frontier model recall at a cheaper cost. Trained models can be at the Pareto frontier of a specific task."
+            "Inference-time scaling of our retriever beats frontier model recall at a cheaper cost. Trained models can be at the Pareto frontier of a specific task. Additionally, as frontier models improved, our small trained models can benefit directly from those improvements as well."
           ]
         }
       ]
