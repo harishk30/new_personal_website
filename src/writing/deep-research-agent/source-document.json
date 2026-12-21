@@ -889,7 +889,7 @@
       "tag": "p",
       "props": {},
       "children": [
-        "This is extremely promising! The recipe we created with the 4B model transfers over to larger model sizes, and almost doubles the SFT recall after RL. Qwen3.6 35B-A3B almost matches the GPT-5.6 Sol baseline at ~1/200 of the cost, and achieves nearly 80% of GPT-6.3 Astra’s recall at approximately 1/760 of the cost!"
+        "This is extremely promising! The recipe we created with the 4B model transfers over to larger model sizes, and more than doubles the SFT recall after RL. Qwen3.6 35B-A3B almost matches the GPT-5.6 Sol baseline at ~1/200 of the cost, and achieves nearly 80% of GPT-6.3 Astra’s recall at approximately 1/760 of the cost!"
       ]
     },
     {
@@ -981,7 +981,7 @@
       "tag": "p",
       "props": {},
       "children": [
-        "Selection here still remains a significant bottleneck. We measure the “union recall” – the maximum possible recall within the set of papers returned to the selector model. The union recall is 19.59% and 34.49% for 4B and 35B respectively. There is much progress to be made here, as stronger selector could exploit the additional inference-time compute more effectively."
+        "Selection here still remains a significant bottleneck. We measure the “union recall” – the maximum possible recall within the set of papers returned to the selector model. The union recall is 19.59% and 34.49% for 4B and 35B respectively. There is much progress to be made here, as a stronger selector could exploit the additional inference-time compute more effectively."
       ]
     },
     {
