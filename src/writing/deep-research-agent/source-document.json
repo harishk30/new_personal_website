@@ -263,7 +263,7 @@
         "src": "/writing/deep-research-agent/research-request.png",
         "alt": "Example research request: \"I’m working on problems involving the architectural evolution and empirical performance of continuous generative models…\" ending in the highlighted research question \"I want to research the development of continuous diffusion and flow-based architectures.\" Verbatim task excerpt; citation-budget instructions omitted.",
         "width": 1800,
-        "height": 616
+        "height": 508
       },
       "children": []
     },
@@ -330,7 +330,7 @@
         "src": "/writing/deep-research-agent/recall-vs-cost.png",
         "alt": "Scatter plot of recall against estimated model cost per question on a log scale. Qwen3 4B RL reaches 8.4% at about $0.002; Qwen3.6 35B-A3B RL reaches 14.6% at about $0.005; 4B plus GPT 5.6 selection reaches 16.1% at about $0.18; 35B-A3B plus GPT 5.6 selection reaches 19.7% at about $0.31. GPT 5.6 Sol xhigh reaches 15.1% at about $1. A dashed line marks the observed frontier.",
         "width": 1776,
-        "height": 1073
+        "height": 1020
       },
       "children": []
     },
@@ -417,7 +417,7 @@
         "src": "/writing/deep-research-agent/baseline-recall.png",
         "alt": "Horizontal bar chart of citation recall before any training, for off-the-shelf models with no fine-tuning: Qwen3 4B 2.0%, Qwen3.6 35B-A3B 2.3%, and GPT 5.6 Sol xhigh 15.1%.",
         "width": 1776,
-        "height": 615
+        "height": 563
       },
       "children": []
     },
@@ -584,7 +584,7 @@
         "src": "/writing/deep-research-agent/sft-vs-teacher.png",
         "alt": "Line chart of recall over SFT training steps for Qwen3-4B. Full-corpus SFT stays between 2% and 2.8%. Conservative SFT reaches 4.95%, above the Qwen3.5-27B teacher at 4.54% and the 2% base model. 100-question evaluation.",
         "width": 1776,
-        "height": 999
+        "height": 928
       },
       "children": []
     },
@@ -601,7 +601,7 @@
         "src": "/writing/deep-research-agent/sft-behavior.png",
         "alt": "Three line charts over training examples consumed for Qwen3-4B. Final citation recall rises from 2% to 4.95% at 7,492 examples. Valid completion dips from 98% to 53% mid-training, then recovers to 97%. Retrieved-gold coverage rises from about 5.2% to 7.2%.",
         "width": 1697,
-        "height": 1731
+        "height": 1660
       },
       "children": []
     },
@@ -618,7 +618,7 @@
         "src": "/writing/deep-research-agent/sft-example.png",
         "alt": "Side-by-side trajectory excerpts for the same question. The base model, after its first search, decides video-generation papers are too specific and searches \"continuous diffusion model theory\", returning six citations with 0.0% recall. After SFT, the model notes the results lack insight into discrete scientific domains, searches \"diffusion probability flow protein structure prediction discrete scientific domains\", and recovers one gold citation (2210.02747) for 33.3% recall.",
         "width": 1800,
-        "height": 1332
+        "height": 1176
       },
       "children": []
     },
@@ -644,7 +644,7 @@
         "src": "/writing/deep-research-agent/best-of-n.png",
         "alt": "Line chart of recall against rollouts per question, n from 1 to 40. Mean best recall among the first n rollouts climbs from about 3.5% to 16.62% at the chosen group size n = 30 and 17.37% at n = 40, while mean recall across rollouts stays flat near 3.2%. 100 questions; best-of-n recall is an oracle, not a selected answer.",
         "width": 1776,
-        "height": 984
+        "height": 913
       },
       "children": []
     },
@@ -760,7 +760,7 @@
         "src": "/writing/deep-research-agent/rl-training-curves.png",
         "alt": "Training and held-out evaluation recall reward for GRPO and CISPO. Training rewards for both fluctuate between about 3% and 9%. GRPO held-out evaluation peaks at 10.29% near step 80 and drops to 4.79% near step 160; context grows from 45K with top-5 results to 131K with top-10 after step 50. CISPO evaluation peaks at 10.63% at step 80, drops to 5.37% near step 100, and recovers to 10.40% at step 120.",
         "width": 1776,
-        "height": 1199
+        "height": 1128
       },
       "children": []
     },
@@ -784,7 +784,7 @@
         "src": "/writing/deep-research-agent/rl-vs-sft.png",
         "alt": "Bar charts comparing SFT with SFT + RL. Final citation recall rises from 6.93% to 10.77% and retrieved-gold coverage from 9.76% to 12.41% on 1,059 jointly valid questions. Valid trajectories fall slightly from 99.55% to 96.38% across all 1,104 paired questions.",
         "width": 1776,
-        "height": 1790
+        "height": 1719
       },
       "children": []
     },
@@ -801,7 +801,7 @@
         "src": "/writing/deep-research-agent/rl-example.png",
         "alt": "Side-by-side trajectory excerpts for the same question. After its first search, the SFT policy searches \"diffusion gradient descent neural network weight optimization\" and returns four citations with 0.0% recall. The SFT + RL policy decides the initial query was too broad, searches \"diffusion probabilistic models optimization weight spaces latent representations internal model parameters reconstruction tasks implicit neural fields arxiv\", and recovers gold citation 2303.17015 for 50.0% recall. CISPO step 120.",
         "width": 1800,
-        "height": 1238
+        "height": 1082
       },
       "children": []
     },
@@ -881,7 +881,7 @@
         "src": "/writing/deep-research-agent/qwen-35b-transfer.png",
         "alt": "Line chart of recall for Qwen3.6 35B-A3B: 2.29% for the base model, 6.92% after SFT, and 14.56% after RL (checkpoint 60). 100 questions.",
         "width": 1776,
-        "height": 906
+        "height": 835
       },
       "children": []
     },
@@ -966,7 +966,7 @@
         "src": "/writing/deep-research-agent/inference-time-scaling.png",
         "alt": "Bar chart of recall on the 100-question evaluation. Qwen3 4B: 8.42% standalone at $0.0016 per question, 16.09% with 30 rollouts plus GPT selection at $0.1797, and a 19.59% union-recall upper bound. Qwen3.6 35B-A3B: 14.56% standalone at $0.0048, 19.69% with selection at $0.3100, and a 34.49% union recall. A dashed line marks GPT 5.6 Sol xhigh at 15.06%.",
         "width": 1776,
-        "height": 851
+        "height": 760
       },
       "children": []
     },
@@ -1260,7 +1260,7 @@
         "src": "/writing/deep-research-agent/fp32-lm-head.png",
         "alt": "Two scatter plots of learner versus rollout selected-token probability for Qwen3.5-9B. With a BF16 output projection, the mean absolute log-probability difference is 0.01525 (p01–p99 ratio 0.899–1.107). With an FP32 output projection and chunked learner, it is 0.01095 (ratio 0.940–1.061), and points sit tighter on the diagonal.",
         "width": 1776,
-        "height": 943
+        "height": 872
       },
       "children": []
     },
@@ -1318,7 +1318,7 @@
         "src": "/writing/deep-research-agent/chunked-memory.png",
         "alt": "Line chart of peak allocated GPU memory against tokens per sequence for Qwen3.5-9B on 4 GPUs. The full FP32 head climbs from about 35 GiB at 4,096 tokens to 61.5 GiB at 16,384 tokens. The chunked FP32 head with 256-token chunks grows slowly, from about 33 GiB to 36.0 GiB at 16,384 and 43.9 GiB at 45,000 tokens.",
         "width": 1776,
-        "height": 824
+        "height": 753
       },
       "children": []
     },
@@ -1356,7 +1356,7 @@
         "src": "/writing/deep-research-agent/ulysses-mismatch.png",
         "alt": "Bar chart of mean absolute log-probability difference between the learner and vLLM for Qwen3.5-4B over the same 46,044 action tokens. The existing Ulysses path with DP2 / SP2 shows 0.08769; DP4 / SP1 with no sequence sharding shows 0.01160.",
         "width": 1776,
-        "height": 779
+        "height": 708
       },
       "children": []
     },
